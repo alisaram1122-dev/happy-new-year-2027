@@ -5,532 +5,208 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy New Year 2027 | Saram</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    min-height: 100vh;
-    overflow-x: hidden;
-    font-family: Georgia, serif;
-    color: white;
-    text-align: center;
-    background: radial-gradient(circle at 50% 100%,
-        #55205c, #21133d 50%, #07091d);
-}
-
-.stars {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-        radial-gradient(2px 2px at 20px 30px, white, transparent),
-        radial-gradient(2px 2px at 100px 120px, gold, transparent),
-        radial-gradient(2px 2px at 200px 70px, white, transparent);
-    background-size: 250px 200px;
-    animation: sparkle 4s infinite alternate;
-}
-
-@keyframes sparkle {
-    from { opacity: .3; }
-    to { opacity: 1; }
-}
-
-.container {
-    position: relative;
-    z-index: 2;
-    padding: 30px 15px;
-    max-width: 750px;
-    margin: auto;
-}
-
-.top {
-    color: #f6d58d;
-    font-family: Arial;
-    font-size: 12px;
-    letter-spacing: 4px;
-    margin-bottom: 15px;
-}
-
-.name {
-    color: #ff9aaa;
-    font-family: Arial;
-    font-size: 22px;
-    font-weight: bold;
-    margin: 12px;
-    text-shadow: 0 0 15px red;
-}
-
-.photo-frame {
-    width: 175px;
-    height: 175px;
-    margin: 18px auto;
-    padding: 6px;
-    border-radius: 50%;
-    background: linear-gradient(45deg, gold, red, white, gold, red);
-    box-shadow: 0 0 15px gold, 0 0 35px red, 0 0 55px #ffcc66;
-    animation: photoGlow 2s infinite alternate;
-}
-
-.photo-frame img {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid white;
-}
-
-@keyframes photoGlow {
-    from { box-shadow: 0 0 15px gold, 0 0 25px red; }
-    to { box-shadow: 0 0 30px gold, 0 0 55px red; }
-}
-
-.flower {
-    font-size: 35px;
-    margin: 12px;
-    animation: flower 2s infinite alternate;
-}
-
-@keyframes flower {
-    from { transform: scale(.95); }
-    to {
-        transform: scale(1.1);
-        filter: drop-shadow(0 0 12px red);
-    }
-}
-
-h1 {
-    font-size: clamp(38px, 8vw, 75px);
-    color: #ffe7a6;
-    text-shadow: 0 0 20px gold;
-    margin-top: 15px;
-}
-
-.year {
-    font-size: clamp(75px, 17vw, 145px);
-    font-weight: bold;
-    background: linear-gradient(180deg, #fff9dc, #f4c45e, #a76a2c);
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 18px #e9b85e);
-}
-
-.description {
-    font-family: Arial;
-    font-size: 16px;
-    line-height: 1.7;
-    color: #e8ddff;
-    margin: 15px auto;
-    max-width: 500px;
-}
-
-button {
-    padding: 14px 24px;
-    margin: 12px 5px;
-    border: 1px solid gold;
-    border-radius: 40px;
-    background: linear-gradient(135deg, #ffe6a5, #c78c3d);
-    color: #25152d;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 0 25px #e9b85e;
-    transition: .3s;
-}
-
-button:hover {
-    transform: scale(1.07);
-}
-
-.message {
-    display: none;
-    max-width: 550px;
-    margin: 20px auto;
-    padding: 25px;
-    border: 1px solid gold;
-    border-radius: 20px;
-    background: #ffffff12;
-    backdrop-filter: blur(10px);
-    font-family: Arial;
-    font-size: 17px;
-    line-height: 1.9;
-    color: #fff2d2;
-    box-shadow: 0 0 25px #dcae4c55;
-}
-
-.message.show {
-    display: block;
-    animation: appear 1s ease;
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: translateY(25px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.signature {
-    color: #ffb5c4;
-    margin-top: 18px;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-.footer {
-    color: #aaa1c9;
-    font-family: Arial;
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-top: 25px;
-}
-
-#fireworks {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
-}
-
-/* COUNTDOWN SCREEN */
-#countdownScreen,
-#newYearScreen {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    text-align: center;
-    overflow: hidden;
-    background: radial-gradient(circle, #32104e, #05000d);
-}
-
-#countdownScreen {
-    z-index: 999999;
-    color: gold;
-}
-
-#countNumber {
-    font-family: Arial;
-    font-size: clamp(180px, 35vw, 350px);
-    font-weight: 900;
-    color: gold;
-    text-shadow: 0 0 25px gold, 0 0 70px orange;
-}
-
-#countText {
-    font-family: Arial;
-    font-size: 20px;
-    letter-spacing: 8px;
-    color: white;
-}
-
-.countAnimation {
-    animation: countZoom 1s ease-in-out;
-}
-
-@keyframes countZoom {
-    0% { transform: scale(2.5); opacity: 0; }
-    60% { transform: scale(.8); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
-}
-
-/* HAPPY NEW YEAR SCREEN */
-#newYearScreen {
-    display: none;
-    z-index: 999998;
-    color: gold;
-    padding: 20px;
-    animation: revealYear 1.5s ease;
-}
-
-#newYearScreen h1 {
-    color: gold;
-    font-size: clamp(35px, 8vw, 95px);
-    text-shadow: 0 0 20px gold, 0 0 45px orange;
-    animation: movingText 2s infinite alternate ease-in-out;
-}
-
-#newYearScreen h2 {
-    color: white;
-    font-family: Arial;
-    font-size: clamp(100px, 22vw, 220px);
-    margin: 5px;
-    text-shadow: 0 0 30px gold, 0 0 80px orange;
-    animation: yearGlow 1.5s infinite alternate;
-}
-
-#newYearScreen p {
-    color: white;
-    font-family: Arial;
-    font-size: clamp(15px, 3vw, 25px);
-    margin: 15px;
-}
-
-@keyframes movingText {
-    from { transform: translateX(-25px) scale(.9); }
-    to { transform: translateX(25px) scale(1.1); }
-}
-
-@keyframes yearGlow {
-    from { transform: scale(.9); }
-    to { transform: scale(1.1); }
-}
-
-@keyframes revealYear {
-    from { opacity: 0; transform: scale(.5); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-.spark {
-    position: absolute;
-    color: gold;
-    font-size: 25px;
-    pointer-events: none;
-    animation: sparkleStar 2s infinite ease-in-out;
-}
-
-@keyframes sparkleStar {
-    0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
-    50% { opacity: 1; transform: scale(1.8) rotate(180deg); }
-}
-
-@media(max-width: 480px) {
-    .container { padding: 25px 12px; }
-    .photo-frame { width: 145px; height: 145px; }
-    .description { font-size: 14px; }
-    .message { font-size: 15px; }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;overflow-x:hidden;font-family:Georgia,serif;color:white;text-align:center;background:radial-gradient(circle at 50% 100%,#55205c,#21133d 50%,#07091d)}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,white,transparent),radial-gradient(2px 2px at 100px 120px,gold,transparent),radial-gradient(2px 2px at 200px 70px,white,transparent);background-size:250px 200px;animation:sparkle 4s infinite alternate}
+@keyframes sparkle{from{opacity:.3}to{opacity:1}}
+.container{position:relative;z-index:2;padding:30px 15px;max-width:750px;margin:auto}
+.top{color:#f6d58d;font-family:Arial;font-size:12px;letter-spacing:4px;margin-bottom:15px}
+.name{color:#ff9aaa;font-family:Arial;font-size:22px;font-weight:bold;margin:12px;text-shadow:0 0 15px red}
+.photo-frame{width:175px;height:175px;margin:18px auto;padding:6px;border-radius:50%;background:linear-gradient(45deg,gold,red,white,gold,red);box-shadow:0 0 15px gold,0 0 35px red,0 0 55px #ffcc66;animation:photoGlow 2s infinite alternate}
+.photo-frame img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid white}
+@keyframes photoGlow{from{box-shadow:0 0 15px gold,0 0 25px red}to{box-shadow:0 0 30px gold,0 0 55px red}}
+.flower{font-size:35px;margin:12px;animation:flower 2s infinite alternate}
+@keyframes flower{from{transform:scale(.95)}to{transform:scale(1.1);filter:drop-shadow(0 0 12px red)}}
+h1{font-size:clamp(38px,8vw,75px);color:#ffe7a6;text-shadow:0 0 20px gold;margin-top:15px}
+.year{font-size:clamp(75px,17vw,145px);font-weight:bold;background:linear-gradient(180deg,#fff9dc,#f4c45e,#a76a2c);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #e9b85e)}
+.description{font-family:Arial;font-size:16px;line-height:1.7;color:#e8ddff;margin:15px auto;max-width:500px}
+button{padding:14px 24px;margin:12px 5px;border:1px solid gold;border-radius:40px;background:linear-gradient(135deg,#ffe6a5,#c78c3d);color:#25152d;font-size:14px;font-weight:bold;cursor:pointer;box-shadow:0 0 25px #e9b85e;transition:.3s}
+button:hover{transform:scale(1.07)}
+.message{display:none;max-width:550px;margin:20px auto;padding:25px;border:1px solid gold;border-radius:20px;background:#ffffff12;backdrop-filter:blur(10px);font-family:Arial;font-size:17px;line-height:1.9;color:#fff2d2;box-shadow:0 0 25px #dcae4c55}
+.message.show{display:block;animation:appear 1s ease}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.signature{color:#ffb5c4;margin-top:18px;font-size:20px;font-weight:bold}
+.footer{color:#aaa1c9;font-family:Arial;font-size:11px;letter-spacing:3px;margin-top:25px}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#countdownScreen,#newYearScreen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;overflow:hidden;background:radial-gradient(circle,#32104e,#05000d)}
+#countdownScreen{z-index:999999;color:gold}
+#countNumber{font-family:Arial;font-size:clamp(180px,35vw,350px);font-weight:900;color:gold;text-shadow:0 0 25px gold,0 0 70px orange}
+#countText{font-family:Arial;font-size:20px;letter-spacing:8px;color:white}
+.countAnimation{animation:countZoom 1s ease-in-out}
+@keyframes countZoom{0%{transform:scale(2.5);opacity:0}60%{transform:scale(.8);opacity:1}100%{transform:scale(1);opacity:1}}
+#newYearScreen{display:none;z-index:999998;color:gold;padding:20px}
+#newYearScreen h1{color:gold;font-size:clamp(35px,8vw,95px);text-shadow:0 0 20px gold,0 0 45px orange;animation:movingText 2s infinite alternate ease-in-out}
+#newYearScreen h2{color:white;font-family:Arial;font-size:clamp(100px,22vw,220px);margin:5px;text-shadow:0 0 30px gold,0 0 80px orange;animation:yearGlow 1.5s infinite alternate}
+#newYearScreen p{color:white;font-family:Arial;font-size:clamp(15px,3vw,25px);margin:15px}
+@keyframes movingText{from{transform:translateX(-25px) scale(.9)}to{transform:translateX(25px) scale(1.1)}}
+@keyframes yearGlow{from{transform:scale(.9)}to{transform:scale(1.1)}}
+.spark{position:absolute;color:gold;font-size:25px;pointer-events:none;animation:sparkleStar 2s infinite ease-in-out}
+@keyframes sparkleStar{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}50%{opacity:1;transform:scale(1.8) rotate(180deg)}}
+@media(max-width:480px){.container{padding:25px 12px}.photo-frame{width:145px;height:145px}.description{font-size:14px}.message{font-size:15px}}
 </style>
 </head>
-
 <body>
-
 <div class="stars"></div>
 <canvas id="fireworks"></canvas>
 
-<!-- ORIGINAL WEBSITE -->
 <div class="container">
-
-    <div class="top">A NEW BEGINNING • A NEW JOURNEY</div>
-
-    <div class="name">A Special Wish From SARAM ❤️</div>
-
-    <div class="photo-frame">
-        <img src="Saram.jpg.jpeg" alt="Saram">
-    </div>
-
-    <div class="flower">🌹 ❤️ 🌹</div>
-
-    <h1>Welcome to</h1>
-    <div class="year">2027</div>
-
-    <div class="description">
-        A new year, a new beginning,
-        new hopes and beautiful memories.
-        May happiness always surround you.
-    </div>
-
-    <button onclick="showWish()">
-        ✨ OPEN YOUR NEW YEAR WISH ✨
-    </button>
-
-    <div class="message" id="message">
-        🎉 HAPPY NEW YEAR 2027! 🎉
-        <br><br>
-        May your life be filled with happiness,
-        love, peace and endless success.
-        <br><br>
-        May every new day bring you
-        beautiful reasons to smile.
-        <br><br>
-        🌹 May all your dreams come true! 🌹
-
-        <div class="signature">With Love, Saram ❤️</div>
-    </div>
-
-    <div class="footer">GOODBYE 2026 • HELLO 2027</div>
+<div class="top">A NEW BEGINNING • A NEW JOURNEY</div>
+<div class="name">A Special Wish From SARAM ❤️</div>
+<div class="photo-frame"><img src="./Saram.jpg.jpeg" alt="Saram"></div>
+<div class="flower">🌹 ❤️ 🌹</div>
+<h1>Welcome to</h1>
+<div class="year">2027</div>
+<div class="description">A new year, a new beginning, new hopes and beautiful memories. May happiness always surround you.</div>
+<button onclick="showWish()">✨ OPEN YOUR NEW YEAR WISH ✨</button>
+<div class="message" id="message">
+🎉 HAPPY NEW YEAR 2027! 🎉<br><br>
+May your life be filled with happiness, love, peace and endless success.<br><br>
+May every new day bring you beautiful reasons to smile.<br><br>
+🌹 May all your dreams come true! 🌹
+<div class="signature">With Love, Saram ❤️</div>
+</div>
+<div class="footer">GOODBYE 2026 • HELLO 2027</div>
 </div>
 
-<!-- COUNTDOWN -->
 <div id="countdownScreen">
-    <div id="countNumber" class="countAnimation">3</div>
-    <div id="countText">GET READY!</div>
+<div id="countNumber" class="countAnimation">3</div>
+<div id="countText">GET READY!</div>
 </div>
 
-<!-- NEW YEAR CELEBRATION -->
 <div id="newYearScreen">
-    <h1>✨ HAPPY NEW YEAR ✨</h1>
-    <h2>2027</h2>
-    <p>🎉 WISHING YOU A BEAUTIFUL YEAR 🎉</p>
-
-    <button onclick="startNewYearMusic()">
-        🎵 PLAY NEW YEAR MUSIC
-    </button>
-
-    <button onclick="enterWebsite()">
-        ENTER WEBSITE ❤️
-    </button>
+<h1>✨ HAPPY NEW YEAR ✨</h1>
+<h2>2027</h2>
+<p>🎉 WISHING YOU A BEAUTIFUL YEAR 🎉</p>
+<button id="musicButton" onclick="startNewYearMusic()">🎵 PLAY NEW YEAR MUSIC</button>
+<button onclick="enterWebsite()">ENTER WEBSITE ❤️</button>
 </div>
 
-<!-- YOUR MUSIC FILE -->
-<audio id="newYearMusic" src="./new-year.mp3.mpeg" loop preload="auto"></audio>
+<audio id="newYearMusic" src="./new-year.mp3" loop preload="auto"></audio>
 
 <script>
-// COUNTDOWN
-const countdownScreen = document.getElementById("countdownScreen");
-const countNumber = document.getElementById("countNumber");
-const newYearScreen = document.getElementById("newYearScreen");
+const countdownScreen=document.getElementById("countdownScreen");
+const countNumber=document.getElementById("countNumber");
+const newYearScreen=document.getElementById("newYearScreen");
+const music=document.getElementById("newYearMusic");
+const musicButton=document.getElementById("musicButton");
 
-let count = 3;
+let count=3;
 
-function runCountdown() {
-    countNumber.textContent = count;
+function runCountdown(){
+countNumber.textContent=count;
+countNumber.classList.remove("countAnimation");
+void countNumber.offsetWidth;
+countNumber.classList.add("countAnimation");
 
-    countNumber.classList.remove("countAnimation");
-    void countNumber.offsetWidth;
-    countNumber.classList.add("countAnimation");
+if(count>1){
+count--;
+setTimeout(runCountdown,1000);
+}else{
+setTimeout(()=>{
+countdownScreen.style.display="none";
+newYearScreen.style.display="flex";
+createSparks();
+launchFireworks();
+},1000);
+}
+}
+setTimeout(runCountdown,1000);
 
-    if (count > 1) {
-        count--;
-        setTimeout(runCountdown, 1000);
-    } else {
-        setTimeout(() => {
-            countdownScreen.style.display = "none";
-            newYearScreen.style.display = "flex";
-            createSparks();
-            launchFireworks();
-        }, 1000);
-    }
+async function startNewYearMusic(){
+try{
+music.volume=1;
+music.loop=true;
+await music.play();
+musicButton.textContent="🔊 MUSIC IS PLAYING";
+}catch(error){
+console.error("Music Error:",error);
+alert("Music error: "+error.message);
+}
 }
 
-setTimeout(runCountdown, 1000);
-
-// MUSIC
-const music = document.getElementById("newYearMusic");
-
-function startNewYearMusic() {
-    music.play().then(() => {
-        const button = document.querySelector("#newYearScreen button");
-        button.textContent = "🔊 MUSIC IS PLAYING";
-    }).catch(error => {
-        alert("Music play nahi ho saka. Check karein ke new-year.mp3 file GitHub par upload hai.");
-    });
+function enterWebsite(){
+newYearScreen.style.display="none";
 }
 
-// CLOSE CELEBRATION SCREEN
-function enterWebsite() {
-    newYearScreen.style.display = "none";
+function showWish(){
+document.getElementById("message").classList.add("show");
+for(let i=0;i<6;i++){
+setTimeout(()=>{
+burst(Math.random()*canvas.width,Math.random()*canvas.height*.6);
+},i*300);
+}
 }
 
-// WISH BUTTON
-function showWish() {
-    document.getElementById("message").classList.add("show");
-
-    for (let i = 0; i < 6; i++) {
-        setTimeout(() => {
-            burst(
-                Math.random() * canvas.width,
-                Math.random() * canvas.height * 0.6
-            );
-        }, i * 300);
-    }
+function createSparks(){
+for(let i=0;i<65;i++){
+const spark=document.createElement("div");
+spark.className="spark";
+spark.textContent="✦";
+spark.style.left=Math.random()*100+"%";
+spark.style.top=Math.random()*100+"%";
+spark.style.animationDelay=Math.random()*2+"s";
+newYearScreen.appendChild(spark);
+}
 }
 
-// SPARKLES
-function createSparks() {
-    for (let i = 0; i < 65; i++) {
-        const spark = document.createElement("div");
-        spark.className = "spark";
-        spark.textContent = "✦";
-        spark.style.left = Math.random() * 100 + "%";
-        spark.style.top = Math.random() * 100 + "%";
-        spark.style.animationDelay = Math.random() * 2 + "s";
-        newYearScreen.appendChild(spark);
-    }
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+
+function resizeCanvas(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
 }
-
-// FIREWORKS
-const canvas = document.getElementById("fireworks");
-const ctx = canvas.getContext("2d");
-
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
-
 resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
+window.addEventListener("resize",resizeCanvas);
 
-let particles = [];
+let particles=[];
 
-function burst(x, y) {
-    const colors = ["gold", "red", "pink", "white", "#ffb347"];
-
-    for (let i = 0; i < 90; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 5 + 1;
-
-        particles.push({
-            x: x,
-            y: y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            life: 65,
-            color: colors[Math.floor(Math.random() * colors.length)]
-        });
-    }
+function burst(x,y){
+const colors=["gold","red","pink","white","#ffb347"];
+for(let i=0;i<90;i++){
+const angle=Math.random()*Math.PI*2;
+const speed=Math.random()*5+1;
+particles.push({
+x:x,y:y,
+vx:Math.cos(angle)*speed,
+vy:Math.sin(angle)*speed,
+life:65,
+color:colors[Math.floor(Math.random()*colors.length)]
+});
+}
 }
 
-function animateFireworks() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    particles = particles.filter(p => p.life > 0);
-
-    particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.025;
-        p.life--;
-
-        ctx.globalAlpha = p.life / 65;
-        ctx.fillStyle = p.color;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
-        ctx.fill();
-    });
-
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(animateFireworks);
+function animateFireworks(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles=particles.filter(p=>p.life>0);
+particles.forEach(p=>{
+p.x+=p.vx;
+p.y+=p.vy;
+p.vy+=.025;
+p.life--;
+ctx.globalAlpha=p.life/65;
+ctx.fillStyle=p.color;
+ctx.beginPath();
+ctx.arc(p.x,p.y,2.5,0,Math.PI*2);
+ctx.fill();
+});
+ctx.globalAlpha=1;
+requestAnimationFrame(animateFireworks);
 }
-
 animateFireworks();
 
-function launchFireworks() {
-    for (let i = 0; i < 8; i++) {
-        setTimeout(() => {
-            burst(
-                Math.random() * canvas.width,
-                Math.random() * canvas.height * 0.6
-            );
-        }, i * 350);
-    }
+function launchFireworks(){
+for(let i=0;i<8;i++){
+setTimeout(()=>{
+burst(Math.random()*canvas.width,Math.random()*canvas.height*.6);
+},i*350);
+}
 }
 
-setInterval(() => {
-    burst(
-        Math.random() * canvas.width,
-        Math.random() * canvas.height * 0.45
-    );
-}, 1800);
+setInterval(()=>{
+burst(Math.random()*canvas.width,Math.random()*canvas.height*.45);
+},1800);
 </script>
-
 </body>
 </html>
