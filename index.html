@@ -721,6 +721,34 @@ intro.addEventListener("click", function startAudio() {
 countdown();
 </script>
 
+<audio id="newYearMusic" src="./new-year.mp3" loop preload="auto"></audio>
+
+<button id="musicButton" onclick="startNewYearMusic()" style="
+position:fixed;
+bottom:20px;
+right:20px;
+z-index:1000000;
+padding:14px 22px;
+border:2px solid gold;
+border-radius:30px;
+background:#211039;
+color:gold;
+font-size:16px;
+cursor:pointer;">
+🎵 PLAY MUSIC
+</button>
+
+<script>
+const music = document.getElementById("newYearMusic");
+
+function startNewYearMusic() {
+    music.play().then(() => {
+        document.getElementById("musicButton").innerHTML = "🔊 MUSIC ON";
+    }).catch(error => {
+        alert("Music play nahi ho saka. MP3 file ka naam aur location check karein.");
+    });
+}
+</script>
 </body>
 
 </body>
