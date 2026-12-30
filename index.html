@@ -112,7 +112,11 @@ launchFireworks();
 }
 }
 setTimeout(runCountdown,1000);
-
+window.addEventListener("load", function () {
+    music.play().catch(function () {
+        console.log("Browser requires a user tap to play music.");
+    });
+});
 async function startNewYearMusic(){
 try{
 music.volume=1;
