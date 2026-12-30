@@ -406,6 +406,23 @@ setInterval(() => {
 }, 1800);
 
 </script>
+<audio id="bgMusic" src="new-year.mp3" loop></audio>
 
+<button onclick="playMusic()" style="
+  padding: 12px 25px;
+  background: gold;
+  color: black;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;">
+  🎵 Play Music
+</button>
+
+<script>
+function playMusic() {
+  document.getElementById("bgMusic").play();
+}
+</script>
 </body>
 </html>
