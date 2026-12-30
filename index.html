@@ -19,9 +19,8 @@ body {
     font-family: Georgia, serif;
     color: white;
     text-align: center;
-    background:
-    radial-gradient(circle at 50% 100%,
-    #55205c, #21133d 50%, #07091d);
+    background: radial-gradient(circle at 50% 100%,
+        #55205c, #21133d 50%, #07091d);
 }
 
 .stars {
@@ -29,9 +28,9 @@ body {
     inset: 0;
     pointer-events: none;
     background-image:
-    radial-gradient(2px 2px at 20px 30px, white, transparent),
-    radial-gradient(2px 2px at 100px 120px, gold, transparent),
-    radial-gradient(2px 2px at 200px 70px, white, transparent);
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 100px 120px, gold, transparent),
+        radial-gradient(2px 2px at 200px 70px, white, transparent);
     background-size: 250px 200px;
     animation: sparkle 4s infinite alternate;
 }
@@ -72,13 +71,8 @@ body {
     margin: 18px auto;
     padding: 6px;
     border-radius: 50%;
-    background: linear-gradient(
-        45deg, gold, red, white, gold, red
-    );
-    box-shadow:
-        0 0 15px gold,
-        0 0 35px red,
-        0 0 55px #ffcc66;
+    background: linear-gradient(45deg, gold, red, white, gold, red);
+    box-shadow: 0 0 15px gold, 0 0 35px red, 0 0 55px #ffcc66;
     animation: photoGlow 2s infinite alternate;
 }
 
@@ -91,12 +85,8 @@ body {
 }
 
 @keyframes photoGlow {
-    from {
-        box-shadow: 0 0 15px gold, 0 0 25px red;
-    }
-    to {
-        box-shadow: 0 0 30px gold, 0 0 55px red;
-    }
+    from { box-shadow: 0 0 15px gold, 0 0 25px red; }
+    to { box-shadow: 0 0 30px gold, 0 0 55px red; }
 }
 
 .flower {
@@ -123,9 +113,7 @@ h1 {
 .year {
     font-size: clamp(75px, 17vw, 145px);
     font-weight: bold;
-    background: linear-gradient(
-        180deg, #fff9dc, #f4c45e, #a76a2c
-    );
+    background: linear-gradient(180deg, #fff9dc, #f4c45e, #a76a2c);
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
@@ -142,13 +130,11 @@ h1 {
 }
 
 button {
-    padding: 16px 25px;
-    margin: 20px 5px;
+    padding: 14px 24px;
+    margin: 12px 5px;
     border: 1px solid gold;
     border-radius: 40px;
-    background: linear-gradient(
-        135deg, #ffe6a5, #c78c3d
-    );
+    background: linear-gradient(135deg, #ffe6a5, #c78c3d);
     color: #25152d;
     font-size: 14px;
     font-weight: bold;
@@ -183,14 +169,8 @@ button:hover {
 }
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .signature {
@@ -208,7 +188,7 @@ button:hover {
     margin-top: 25px;
 }
 
-canvas {
+#fireworks {
     position: fixed;
     inset: 0;
     width: 100%;
@@ -217,23 +197,115 @@ canvas {
     z-index: 1;
 }
 
+/* COUNTDOWN SCREEN */
+#countdownScreen,
+#newYearScreen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(circle, #32104e, #05000d);
+}
+
+#countdownScreen {
+    z-index: 999999;
+    color: gold;
+}
+
+#countNumber {
+    font-family: Arial;
+    font-size: clamp(180px, 35vw, 350px);
+    font-weight: 900;
+    color: gold;
+    text-shadow: 0 0 25px gold, 0 0 70px orange;
+}
+
+#countText {
+    font-family: Arial;
+    font-size: 20px;
+    letter-spacing: 8px;
+    color: white;
+}
+
+.countAnimation {
+    animation: countZoom 1s ease-in-out;
+}
+
+@keyframes countZoom {
+    0% { transform: scale(2.5); opacity: 0; }
+    60% { transform: scale(.8); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* HAPPY NEW YEAR SCREEN */
+#newYearScreen {
+    display: none;
+    z-index: 999998;
+    color: gold;
+    padding: 20px;
+    animation: revealYear 1.5s ease;
+}
+
+#newYearScreen h1 {
+    color: gold;
+    font-size: clamp(35px, 8vw, 95px);
+    text-shadow: 0 0 20px gold, 0 0 45px orange;
+    animation: movingText 2s infinite alternate ease-in-out;
+}
+
+#newYearScreen h2 {
+    color: white;
+    font-family: Arial;
+    font-size: clamp(100px, 22vw, 220px);
+    margin: 5px;
+    text-shadow: 0 0 30px gold, 0 0 80px orange;
+    animation: yearGlow 1.5s infinite alternate;
+}
+
+#newYearScreen p {
+    color: white;
+    font-family: Arial;
+    font-size: clamp(15px, 3vw, 25px);
+    margin: 15px;
+}
+
+@keyframes movingText {
+    from { transform: translateX(-25px) scale(.9); }
+    to { transform: translateX(25px) scale(1.1); }
+}
+
+@keyframes yearGlow {
+    from { transform: scale(.9); }
+    to { transform: scale(1.1); }
+}
+
+@keyframes revealYear {
+    from { opacity: 0; transform: scale(.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.spark {
+    position: absolute;
+    color: gold;
+    font-size: 25px;
+    pointer-events: none;
+    animation: sparkleStar 2s infinite ease-in-out;
+}
+
+@keyframes sparkleStar {
+    0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.8) rotate(180deg); }
+}
+
 @media(max-width: 480px) {
-    .container {
-        padding: 25px 12px;
-    }
-
-    .photo-frame {
-        width: 145px;
-        height: 145px;
-    }
-
-    .description {
-        font-size: 14px;
-    }
-
-    .message {
-        font-size: 15px;
-    }
+    .container { padding: 25px 12px; }
+    .photo-frame { width: 145px; height: 145px; }
+    .description { font-size: 14px; }
+    .message { font-size: 15px; }
 }
 </style>
 </head>
@@ -243,27 +315,20 @@ canvas {
 <div class="stars"></div>
 <canvas id="fireworks"></canvas>
 
+<!-- ORIGINAL WEBSITE -->
 <div class="container">
 
-    <div class="top">
-        A NEW BEGINNING • A NEW JOURNEY
-    </div>
+    <div class="top">A NEW BEGINNING • A NEW JOURNEY</div>
 
-    <div class="name">
-        A Special Wish From SARAM ❤️
-    </div>
+    <div class="name">A Special Wish From SARAM ❤️</div>
 
-    <!-- YOUR PHOTO -->
     <div class="photo-frame">
         <img src="Saram.jpg.jpeg" alt="Saram">
     </div>
 
-    <div class="flower">
-        🌹 ❤️ 🌹
-    </div>
+    <div class="flower">🌹 ❤️ 🌹</div>
 
     <h1>Welcome to</h1>
-
     <div class="year">2027</div>
 
     <div class="description">
@@ -277,61 +342,140 @@ canvas {
     </button>
 
     <div class="message" id="message">
-
         🎉 HAPPY NEW YEAR 2027! 🎉
-
         <br><br>
-
         May your life be filled with happiness,
         love, peace and endless success.
-
         <br><br>
-
         May every new day bring you
         beautiful reasons to smile.
-
         <br><br>
-
         🌹 May all your dreams come true! 🌹
 
-        <div class="signature">
-            With Love, Saram ❤️
-        </div>
-
+        <div class="signature">With Love, Saram ❤️</div>
     </div>
 
-    <div class="footer">
-        GOODBYE 2026 • HELLO 2027
-    </div>
-
+    <div class="footer">GOODBYE 2026 • HELLO 2027</div>
 </div>
 
-<script>
+<!-- COUNTDOWN -->
+<div id="countdownScreen">
+    <div id="countNumber" class="countAnimation">3</div>
+    <div id="countText">GET READY!</div>
+</div>
 
+<!-- NEW YEAR CELEBRATION -->
+<div id="newYearScreen">
+    <h1>✨ HAPPY NEW YEAR ✨</h1>
+    <h2>2027</h2>
+    <p>🎉 WISHING YOU A BEAUTIFUL YEAR 🎉</p>
+
+    <button onclick="startNewYearMusic()">
+        🎵 PLAY NEW YEAR MUSIC
+    </button>
+
+    <button onclick="enterWebsite()">
+        ENTER WEBSITE ❤️
+    </button>
+</div>
+
+<!-- YOUR MUSIC FILE -->
+<audio id="newYearMusic" src="./new-year.mp3" loop preload="auto"></audio>
+
+<script>
+// COUNTDOWN
+const countdownScreen = document.getElementById("countdownScreen");
+const countNumber = document.getElementById("countNumber");
+const newYearScreen = document.getElementById("newYearScreen");
+
+let count = 3;
+
+function runCountdown() {
+    countNumber.textContent = count;
+
+    countNumber.classList.remove("countAnimation");
+    void countNumber.offsetWidth;
+    countNumber.classList.add("countAnimation");
+
+    if (count > 1) {
+        count--;
+        setTimeout(runCountdown, 1000);
+    } else {
+        setTimeout(() => {
+            countdownScreen.style.display = "none";
+            newYearScreen.style.display = "flex";
+            createSparks();
+            launchFireworks();
+        }, 1000);
+    }
+}
+
+setTimeout(runCountdown, 1000);
+
+// MUSIC
+const music = document.getElementById("newYearMusic");
+
+function startNewYearMusic() {
+    music.play().then(() => {
+        const button = document.querySelector("#newYearScreen button");
+        button.textContent = "🔊 MUSIC IS PLAYING";
+    }).catch(error => {
+        alert("Music play nahi ho saka. Check karein ke new-year.mp3 file GitHub par upload hai.");
+    });
+}
+
+// CLOSE CELEBRATION SCREEN
+function enterWebsite() {
+    newYearScreen.style.display = "none";
+}
+
+// WISH BUTTON
+function showWish() {
+    document.getElementById("message").classList.add("show");
+
+    for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+            burst(
+                Math.random() * canvas.width,
+                Math.random() * canvas.height * 0.6
+            );
+        }, i * 300);
+    }
+}
+
+// SPARKLES
+function createSparks() {
+    for (let i = 0; i < 65; i++) {
+        const spark = document.createElement("div");
+        spark.className = "spark";
+        spark.textContent = "✦";
+        spark.style.left = Math.random() * 100 + "%";
+        spark.style.top = Math.random() * 100 + "%";
+        spark.style.animationDelay = Math.random() * 2 + "s";
+        newYearScreen.appendChild(spark);
+    }
+}
+
+// FIREWORKS
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
 
-function resize() {
+function resizeCanvas() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 }
 
-resize();
-
-window.addEventListener("resize", resize);
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
 
 let particles = [];
 
 function burst(x, y) {
-
-    const colors = [
-        "gold", "red", "pink", "white", "#ffb347"
-    ];
+    const colors = ["gold", "red", "pink", "white", "#ffb347"];
 
     for (let i = 0; i < 90; i++) {
-
-        let angle = Math.random() * Math.PI * 2;
-        let speed = Math.random() * 5 + 1;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1;
 
         particles.push({
             x: x,
@@ -339,24 +483,19 @@ function burst(x, y) {
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             life: 65,
-            color: colors[
-                Math.floor(Math.random() * colors.length)
-            ]
+            color: colors[Math.floor(Math.random() * colors.length)]
         });
     }
 }
 
-function animate() {
-
+function animateFireworks() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     particles = particles.filter(p => p.life > 0);
 
     particles.forEach(p => {
-
         p.x += p.vx;
         p.y += p.vy;
-
         p.vy += 0.025;
         p.life--;
 
@@ -366,390 +505,32 @@ function animate() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
         ctx.fill();
-
     });
 
     ctx.globalAlpha = 1;
-
-    requestAnimationFrame(animate);
+    requestAnimationFrame(animateFireworks);
 }
 
-animate();
+animateFireworks();
 
-function showWish() {
-
-    document.getElementById("message")
-        .classList.add("show");
-
-    for (let i = 0; i < 6; i++) {
-
+function launchFireworks() {
+    for (let i = 0; i < 8; i++) {
         setTimeout(() => {
-
             burst(
                 Math.random() * canvas.width,
                 Math.random() * canvas.height * 0.6
             );
-
-        }, i * 300);
-
+        }, i * 350);
     }
-
 }
 
 setInterval(() => {
-
     burst(
         Math.random() * canvas.width,
         Math.random() * canvas.height * 0.45
     );
-
 }, 1800);
-
 </script>
-<audio id="bgMusic" src="new-year.mp3" loop></audio>
-
-<button onclick="playMusic()" style="
-  padding: 12px 25px;
-  background: gold;
-  color: black;
-  border: none;
-  border-radius: 25px;
-  font-size: 16px;
-  cursor: pointer;">
-  🎵 Play Music
-</button>
-
-<script>
-function playMusic() {
-  document.getElementById("bgMusic").play();
-}
-</script>
-    <!-- NEW YEAR COUNTDOWN -->
-<div id="countdownScreen">
-    <div id="countNumber">3</div>
-    <div id="countText">GET READY!</div>
-</div>
-
-<div id="newYearScreen">
-    <h1>🎉 HAPPY NEW YEAR 🎉</h1>
-    <h2>2027</h2>
-    <p>✨ Wishing You Happiness, Love & Success ✨</p>
-</div>
-
-<style>
-#countdownScreen {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    background: radial-gradient(circle, #251044, #050014);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: gold;
-}
-
-#countNumber {
-    font-size: clamp(130px, 25vw, 250px);
-    font-weight: 900;
-    text-shadow: 0 0 25px gold, 0 0 70px orange;
-    animation: countZoom 1s ease-in-out;
-}
-
-#countText {
-    font-size: 25px;
-    letter-spacing: 8px;
-    color: white;
-}
-
-@keyframes countZoom {
-    0% { transform: scale(0.1); opacity: 0; }
-    60% { transform: scale(1.3); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
-}
-
-#newYearScreen {
-    position: fixed;
-    inset: 0;
-    z-index: 99998;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    background: radial-gradient(circle, #36104f, #050014);
-    color: gold;
-    animation: revealYear 2s ease;
-}
-
-#newYearScreen h1 {
-    font-size: clamp(30px, 7vw, 75px);
-    animation: movingText 3s infinite alternate ease-in-out;
-    text-shadow: 0 0 20px gold, 0 0 45px orange;
-}
-
-#newYearScreen h2 {
-    font-size: clamp(90px, 20vw, 190px);
-    margin: 5px;
-    animation: yearGlow 1.5s infinite alternate;
-    text-shadow: 0 0 30px gold, 0 0 80px orange;
-}
-
-#newYearScreen p {
-    color: white;
-    font-size: clamp(15px, 3vw, 25px);
-}
-
-@keyframes movingText {
-    from { transform: translateX(-30px) scale(0.9); }
-    to { transform: translateX(30px) scale(1.1); }
-}
-
-@keyframes yearGlow {
-    from { transform: scale(0.9); }
-    to { transform: scale(1.1); }
-}
-
-@keyframes revealYear {
-    from { opacity: 0; transform: scale(0.5); }
-    to { opacity: 1; transform: scale(1); }
-}
-</style>
-
-<script>
-const countdown = document.getElementById("countNumber");
-const countdownScreen = document.getElementById("countdownScreen");
-const newYearScreen = document.getElementById("newYearScreen");
-
-let number = 3;
-
-function startCountdown() {
-    countdown.textContent = number;
-
-    countdown.style.animation = "none";
-    void countdown.offsetWidth;
-    countdown.style.animation = "countZoom 1s ease-in-out";
-
-    if (number > 1) {
-        number--;
-        setTimeout(startCountdown, 1000);
-    } else {
-        setTimeout(() => {
-            countdownScreen.style.display = "none";
-            newYearScreen.style.display = "flex";
-        }, 1000);
-    }
-}
-
-startCountdown();
-</script>
-    
-<style>
-#intro {
-    position: fixed;
-    inset: 0;
-    z-index: 999999;
-    background: radial-gradient(circle, #241044, #05000d);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    color: white;
-}
-
-#number {
-    font-size: clamp(180px, 35vw, 350px);
-    font-weight: 900;
-    color: gold;
-    text-shadow: 0 0 25px gold, 0 0 70px orange;
-    animation: zoom 1s ease-in-out;
-}
-
-@keyframes zoom {
-    0% { transform: scale(2.5); opacity: 0; }
-    50% { transform: scale(0.8); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
-}
-
-#celebration {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 999998;
-    background: radial-gradient(circle, #32104e, #05000d);
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    text-align: center;
-    overflow: hidden;
-}
-
-#celebration h1 {
-    color: gold;
-    font-size: clamp(35px, 8vw, 95px);
-    text-shadow: 0 0 15px gold, 0 0 40px orange;
-    animation: move 2s infinite alternate ease-in-out;
-}
-
-#celebration h2 {
-    color: white;
-    font-size: clamp(100px, 22vw, 220px);
-    margin: 0;
-    text-shadow: 0 0 25px gold, 0 0 70px red;
-    animation: glow 1s infinite alternate;
-}
-
-@keyframes move {
-    from { transform: translateX(-25px) scale(.9); }
-    to { transform: translateX(25px) scale(1.1); }
-}
-
-@keyframes glow {
-    from { text-shadow: 0 0 20px gold; transform: scale(.95); }
-    to { text-shadow: 0 0 70px orange, 0 0 100px gold; transform: scale(1.05); }
-}
-
-.spark {
-    position: absolute;
-    color: gold;
-    font-size: 25px;
-    animation: sparkle 2s infinite ease-in-out;
-}
-
-@keyframes sparkle {
-    0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); }
-    50% { opacity: 1; transform: scale(1.8) rotate(180deg); }
-}
-</style>
-
-<div id="intro">
-    <div id="number">3</div>
-</div>
-
-<div id="celebration">
-    <h1>✨ HAPPY NEW YEAR ✨</h1>
-    <h2>2027</h2>
-    <p style="color:white;font-size:22px">
-        🎉 WISHING YOU A BEAUTIFUL YEAR 🎉
-    </p>
-</div>
-
-
-<script>
-const intro = document.getElementById("intro");
-const numberBox = document.getElementById("number");
-const celebration = document.getElementById("celebration");
-
-let count = 3;
-let audioContext;
-
-function playTone(frequency, duration, volume = 0.3) {
-    if (!audioContext) {
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    }
-
-    if (audioContext.state === "suspended") {
-        audioContext.resume();
-    }
-
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.frequency.value = frequency;
-    oscillator.type = "sine";
-
-    gain.gain.setValueAtTime(volume, audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(
-        0.001,
-        audioContext.currentTime + duration
-    );
-
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + duration);
-}
-
-function countdown() {
-    numberBox.textContent = count;
-
-    numberBox.style.animation = "none";
-    void numberBox.offsetWidth;
-    numberBox.style.animation = "zoom 1s ease-in-out";
-
-    playTone(600, 0.7);
-
-    if (count > 1) {
-        count--;
-        setTimeout(countdown, 1000);
-    } else {
-        setTimeout(() => {
-            intro.style.display = "none";
-            celebration.style.display = "flex";
-
-            // New Year celebration sound
-            playTone(523, 0.4);
-            setTimeout(() => playTone(659, 0.4), 350);
-            setTimeout(() => playTone(784, 0.5), 700);
-            setTimeout(() => playTone(1047, 1), 1100);
-
-            createSparks();
-        }, 1000);
-    }
-}
-
-function createSparks() {
-    for (let i = 0; i < 45; i++) {
-        const spark = document.createElement("div");
-        spark.className = "spark";
-        spark.textContent = "✦";
-        spark.style.left = Math.random() * 100 + "%";
-        spark.style.top = Math.random() * 100 + "%";
-        spark.style.animationDelay = Math.random() * 2 + "s";
-        celebration.appendChild(spark);
-    }
-}
-
-// Browser audio permission: start after visitor interaction
-intro.addEventListener("click", function startAudio() {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    audioContext.resume();
-    intro.removeEventListener("click", startAudio);
-}, { once: true });
-
-countdown();
-</script>
-
-<audio id="newYearMusic" src="./new-year.mp3" loop preload="auto"></audio>
-
-<button id="musicButton" onclick="startNewYearMusic()" style="
-position:fixed;
-bottom:20px;
-right:20px;
-z-index:1000000;
-padding:14px 22px;
-border:2px solid gold;
-border-radius:30px;
-background:#211039;
-color:gold;
-font-size:16px;
-cursor:pointer;">
-🎵 PLAY MUSIC
-</button>
-
-<script>
-const music = document.getElementById("newYearMusic");
-
-function startNewYearMusic() {
-    music.play().then(() => {
-        document.getElementById("musicButton").innerHTML = "🔊 MUSIC ON";
-    }).catch(error => {
-        alert("Music play nahi ho saka. MP3 file ka naam aur location check karein.");
-    });
-}
-</script>
-</body>
 
 </body>
 </html>
